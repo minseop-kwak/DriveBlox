@@ -52,13 +52,13 @@ const SETS = {
     // (960x640, 960x640, 640x560) so the three panels in a row share one height
     cols: [1.5, 1.5, 640 / 560],
     rows: [
-      [['condition-original', 'Original Blocks World'], ['ours-original', 'MemOIR, Original'], ['bev-original', 'Original, Bird\'s-Eye View']],
-      [['condition-edited', 'Edited Blocks World'], ['ours-edited', 'MemOIR, Edited'], ['bev-edited', 'Edited, Bird\'s-Eye View']],
+      [['condition-original', 'Original Blocks World'], ['ours-original', 'DriveBlox, Original'], ['bev-original', 'Original, Bird\'s-Eye View']],
+      [['condition-edited', 'Edited Blocks World'], ['ours-edited', 'DriveBlox, Edited'], ['bev-edited', 'Edited, Bird\'s-Eye View']],
     ],
     // phone: keep original | edited side by side
     phoneRows: [
       [['condition-original', 'Original Blocks World'], ['condition-edited', 'Edited Blocks World']],
-      [['ours-original', 'MemOIR, Original'], ['ours-edited', 'MemOIR, Edited']],
+      [['ours-original', 'DriveBlox, Original'], ['ours-edited', 'DriveBlox, Edited']],
       [['bev-original', 'Original, Bird\'s-Eye View'], ['bev-edited', 'Edited, Bird\'s-Eye View']],
     ],
   },
@@ -71,7 +71,7 @@ const SETS = {
       { id: 'carla-cutin-smoke', label: 'Scene 1' },
       { id: 'carla-beside-ctrlloss-smoke', label: 'Scene 2' },
     ],
-    rows: [[['condition', 'Blocks-World Condition'], ['ours', 'MemOIR (Ours)']]],
+    rows: [[['condition', 'Blocks-World Condition'], ['ours', 'DriveBlox (Ours)']]],
   },
 
   consistency: {
@@ -81,7 +81,7 @@ const SETS = {
       { id: '2021.07.16.18.06.21_veh-38_04933_05307__c16__b66d0d17', label: 'Scene 2' },
     ],
     rows: [
-      [['condition', 'Blocks-World Condition'], ['real', 'Real Video'], ['ours', 'MemOIR (Ours)']],
+      [['condition', 'Blocks-World Condition'], ['real', 'Real Video'], ['ours', 'DriveBlox (Ours)']],
     ],
   },
 
@@ -97,7 +97,7 @@ const SETS = {
       { id: 'straight-03', label: 'Straight 3' },
     ],
     rows: [
-      [['condition', 'Blocks-World Condition'], ['ours', 'MemOIR (Ours)']],
+      [['condition', 'Blocks-World Condition'], ['ours', 'DriveBlox (Ours)']],
       [['magi-1', 'MAGI-1 (24B)'], ['epona', 'Epona'], ['cosmos-naive', 'Cosmos-Predict2.5 (Naive)'], ['omnidreams', 'OmniDreams']],
     ],
   },
@@ -127,7 +127,7 @@ const SETS = {
   'agent-drive': {
     dir: 'videos/single-image/agent-drive',
     tabs: scenes(1),
-    rows: [[['condition', 'Blocks-World Condition'], ['ours', 'MemOIR (Ours)']]],
+    rows: [[['condition', 'Blocks-World Condition'], ['ours', 'DriveBlox (Ours)']]],
   },
 
   /* Zero-shot out-of-domain generation (section 02): the gallery's own Flying View and Counterfactual Incidents clips */
@@ -135,7 +135,7 @@ const SETS = {
     dir: 'videos/results/flying-view',
     phone: ['canvas', 'generated'],
     tabs: ['nusc-0559-rise', 'lyft-a007-rise', 'av2-5763-rise', 'av2-8184-rise', 'nusc-0103-rise'].map((id, i) => ({ id, label: `Scene ${i + 1}` })),
-    rows: [[['canvas', 'Blocks-World Condition'], ['generated', 'MemOIR (Ours)']]],
+    rows: [[['canvas', 'Blocks-World Condition'], ['generated', 'DriveBlox (Ours)']]],
   },
   'zeroshot-counterfactual': {
     dir: 'videos/results',
@@ -148,7 +148,7 @@ const SETS = {
       { id: 'pedestrian/lyft-a011-jaywalk', label: 'Jaywalking 1' },
       { id: 'pedestrian/nusc-0627-jaywalk', label: 'Jaywalking 2' },
     ],
-    rows: [[['canvas', 'Blocks-World Condition'], ['generated', 'MemOIR (Ours)']]],
+    rows: [[['canvas', 'Blocks-World Condition'], ['generated', 'DriveBlox (Ours)']]],
   },
 
   /* Zero-shot Lyft L5 */
@@ -156,8 +156,8 @@ const SETS = {
     dir: 'videos/lyft/matched',
     tabs: scenes(8),
     rows: [
-      [['condition', 'Blocks-World Condition'], ['real', 'Real Video'], ['ours-noff', 'MemOIR (Ours, No Initial Frame)']],
-      [['dreamforge', 'DreamForge'], ['magicdrive-v2', 'MagicDrive-V2'], ['ours', 'MemOIR (Ours)']],
+      [['condition', 'Blocks-World Condition'], ['real', 'Real Video'], ['ours-noff', 'DriveBlox (Ours, No Initial Frame)']],
+      [['dreamforge', 'DreamForge'], ['magicdrive-v2', 'MagicDrive-V2'], ['ours', 'DriveBlox (Ours)']],
     ],
   },
 
@@ -785,7 +785,7 @@ const GALLERY = {
     ] },
     { id: 'driving', name: 'Driving World Generation', items: [
       'av2-downtown',
-      // MemOIR (Ours) results of "Video Generation from a Blocks World" (lyft-matched scenes 1-8), full resolution
+      // DriveBlox (Ours) results of "Video Generation from a Blocks World" (lyft-matched scenes 1-8), full resolution
       'lyft-01', 'lyft-02', 'lyft-03', 'lyft-04', 'lyft-05', 'lyft-06', 'lyft-07', 'lyft-08',
     ] },
     { id: 'flying-view', name: 'Flying View Generation', items: [
@@ -814,7 +814,7 @@ const GALLERY = {
       'av2-80da-walk',
       'nusc-0971-jaywalk',
     ] },
-    // MemOIR (Ours) results of "Long-Horizon Driving Video Generation with Instance Consistency", every frame at 3x speed
+    // DriveBlox (Ours) results of "Long-Horizon Driving Video Generation with Instance Consistency", every frame at 3x speed
     { id: 'persistence', name: 'Long-Horizon Generation', cap: 'Drag to compare the blocks-world condition with the generated video. Minute-long generations, played at 3\u00d7 speed.', items: [
       'uturn-01', 'uturn-02', 'uturn-03', 'straight-01', 'straight-02', 'straight-03',
     ] },

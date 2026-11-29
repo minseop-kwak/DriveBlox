@@ -225,15 +225,15 @@
   {
    "type": "result",
    "label": "Generated video",
-   "text": "MemOIR generates both scenarios from the same real first frame and the two blocks-world conditions. Only the edited vehicle is changed; the static world, the ego path and all other agents are the same.",
+   "text": "DriveBlox generates both scenarios from the same real first frame and the two blocks-world conditions. Only the edited vehicle is changed; the static world, the ego path and all other agents are the same.",
    "media": [
     {
      "src": "../../videos/codeworld/merge/ours-original.mp4?v=202611200340",
-     "label": "MemOIR, original code world"
+     "label": "DriveBlox, original code world"
     },
     {
      "src": "../../videos/codeworld/merge/ours-edited.mp4?v=202611200340",
-     "label": "MemOIR, edited code world"
+     "label": "DriveBlox, edited code world"
     }
    ],
    "kv": [

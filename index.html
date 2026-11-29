@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MemOIR: Driving Video Generation from View-Space Blocks World with Object-Level Memory</title>
-  <meta name="description" content="MemOIR: driving video generation from a view-space blocks world with object-level memory. Real video to an editable code world, scenario editing, and long-horizon generation of photorealistic driving video.">
+  <title>DriveBlox: Driving Video Generation from Blocks Code World with Instance-Level Memory</title>
+  <meta name="description" content="DriveBlox: driving video generation from a blocks code world with instance-level memory. Real video to an editable code world, scenario editing, and long-horizon generation of photorealistic driving video.">
   <link rel="icon" type="image/svg+xml" href="static/images/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,14 +28,14 @@
     <div class="hero-top">
       <a class="brand" href="#">
         <img src="static/images/logo.svg" alt="" width="22" height="22">
-        <span>MemOIR</span>
+        <span>DriveBlox</span>
       </a>
       <span class="hero-meta">Project page · 2026</span>
     </div>
 
     <div class="hero-grid">
       <div class="hero-left">
-        <h1 class="hero-title"><img class="title-logo" src="static/images/logo-mark.svg" alt="" width="47" height="44">MemOIR: Driving Video Generation from <span class="nowrap">View-Space</span> Blocks World with <span class="nowrap">Object-Level</span> Memory</h1>
+        <h1 class="hero-title"><img class="title-logo" src="static/images/logo-mark.svg" alt="" width="47" height="44">DriveBlox: Driving Video Generation from Blocks Code World with <span class="nowrap">Instance-Level</span> Memory</h1>
 
         <div class="authors">
           <p class="author-list">
@@ -64,7 +64,7 @@
         <div class="links">
           <!-- paper PDF on Google Drive until the arXiv version is up -->
           <a class="btn btn-solid" href="https://drive.google.com/file/d/10sKukRx3db0wICJ-euGcL2CyG-fQ4p30/view?usp=sharing" target="_blank" rel="noopener">Paper (PDF)</a>
-          <a class="btn" href="https://github.com/minseop-kwak/MemOIR">Code</a>
+          <a class="btn" href="https://github.com/minseop-kwak/DriveBlox">Code</a>
           <a class="btn" href="#bibtex">BibTeX</a>
         </div>
       </div>
@@ -97,16 +97,16 @@
         <h2 class="sec-title">Editable Code World to Long-Horizon Video with Instance-Level Memory</h2>
       </div>
       <ol class="sec-lede tldr">
-        <li><strong class="tldr-gen">TL;DR:</strong> Almost every object in a driving scene can be abstracted as a 3D block. MemOIR is conditioned on this rendered <span class="hl">“blocks-world”</span> for generation.</li>
+        <li><strong class="tldr-gen">TL;DR:</strong> Almost every object in a driving scene can be abstracted as a 3D block. DriveBlox is conditioned on this rendered <span class="hl">“blocks-world”</span> for generation.</li>
         <li>Blocks-world is also a <span class="hl">code world</span>, easily built, easily controlled. A closed-loop LLM agent with off-the-shelf tools can convert any videos or images into this representation, no GT needed.</li>
         <li>For long-horizon generation, <span class="hl">object-level KV caching</span> greatly reduces the memory footprint while ensuring long-term consistency of each instance. <strong class="tldr-gen">We find it is a <a href="#general">general methodology</a> that works across various backbones and domains beyond driving.</strong></li>
       </ol>
     </div>
 
-    <div class="explainer summary" data-autostart="1" data-src="videos/explainer/00-summary.mp4?v=202611250100" data-poster="videos/explainer/00-summary.jpg?v=202611250100" data-label="Summary video · MemOIR end to end"></div>
+    <div class="explainer summary" data-autostart="1" data-src="videos/explainer/00-summary.mp4?v=202611250100" data-poster="videos/explainer/00-summary.jpg?v=202611250100" data-label="Summary video · DriveBlox end to end"></div>
 
     <h3 class="sub" id="overview-memory">Instance-level KV Memory Based Long-Horizon Generation</h3>
-    <p class="desc"><strong>Question: What happens after a U-turn?</strong> Comparative models (e.g. OmniDreams) forget and completely re-generate the path it just came through, but MemOIR retains the structure and appearance of previous chunks' frames due to efficient instance-level KV memory.</p>
+    <p class="desc"><strong>Question: What happens after a U-turn?</strong> Comparative models (e.g. OmniDreams) forget and completely re-generate the path it just came through, but DriveBlox retains the structure and appearance of previous chunks' frames due to efficient instance-level KV memory.</p>
     <div class="explainer memory-bank" data-src="videos/explainer/memory-bank.mp4?v=v15" data-poster="videos/explainer/memory-bank.jpg?v=v15" data-label="Instance-level token bank" data-autoplay="1"></div>
 
   </div>
@@ -121,12 +121,12 @@
         <h2 class="sec-title">Video Generation Conditioned on a Rendered Blocks World</h2>
       </div>
       <p class="sec-lede">
-        MemOIR generates driving video from a rendered <strong>blocks world</strong>. The blocks fix where every object is and how it moves, and this grounding holds for camera views and events never seen in training.
+        DriveBlox generates driving video from a rendered <strong>blocks world</strong>. The blocks fix where every object is and how it moves, and this grounding holds for camera views and events never seen in training.
       </p>
     </div>
 
     <h3 class="sub" id="matched-comparison">Video Generation from a Blocks World</h3>
-    <p class="desc">Driving video generated from the blocks-world condition by MemOIR, both with and without initial frames, on zero-shot Lyft-L5 dataset. Comparative baselines used GT HD Map and all their native conditions. MemOIR shows superior performance.</p>
+    <p class="desc">Driving video generated from the blocks-world condition by DriveBlox, both with and without initial frames, on zero-shot Lyft-L5 dataset. Comparative baselines used GT HD Map and all their native conditions. DriveBlox shows superior performance.</p>
     <div class="compare" data-set="lyft-matched"></div>
     <p class="note footnote-note"><b>Frame rate.</b> The real video is recorded at 5 Hz and shown with frames held to match the 12 Hz generations.</p>
 
@@ -190,7 +190,7 @@ car = scene.car(<span class="s">"veh017"</span>, size,
     <div class="compare" data-set="sceneclaw"></div>
 
     <h3 class="sub" id="codeworld-edits">Code-World Scenario Generation and Instance Manipulation</h3>
-    <p class="desc">One vehicle of a recorded scene is edited in its code world (top: original, bottom: edited), and MemOIR generates both scenarios from the same real first frame. In the bird's-eye view, the edited vehicle's path is drawn in magenta and its original footprint as a dashed outline.</p>
+    <p class="desc">One vehicle of a recorded scene is edited in its code world (top: original, bottom: edited), and DriveBlox generates both scenarios from the same real first frame. In the bird's-eye view, the edited vehicle's path is drawn in magenta and its original footprint as a dashed outline.</p>
     <div class="compare" data-set="codeworld-edit"></div>
   </div>
 </section>
@@ -268,8 +268,8 @@ car = scene.car(<span class="s">"veh017"</span>, size,
     <h2 class="sec-title">BibTeX</h2>
     <div class="bib">
       <button class="copy" type="button">Copy</button>
-<pre><code>@article{kwak2026memoir,
-  title   = {MemOIR: Driving Video Generation from View-Space Blocks World with Object-Level Memory},
+<pre><code>@article{kwak2026driveblox,
+  title   = {DriveBlox: Driving Video Generation from Blocks Code World with Instance-Level Memory},
   author  = {Kwak, Min-Seop and Nam, Hyelin and Luo, Yunhao and Abbaraju, Praveen and
              Kundu, Subrata Kumar and Kim, Seungryong and Park, Jeong Joon},
   journal = {arXiv preprint arXiv:TODO},
@@ -281,11 +281,11 @@ car = scene.car(<span class="s">"veh017"</span>, size,
 
 <footer>
   <div class="wrap">
-    <span class="brand"><img src="static/images/logo.svg" alt="" width="18" height="18"><span>MemOIR</span></span>
+    <span class="brand"><img src="static/images/logo.svg" alt="" width="18" height="18"><span>DriveBlox</span></span>
   </div>
 </footer>
 
-<script src="static/js/main.js?v=202611260018"></script>
+<script src="static/js/main.js?v=202611290100"></script>
 <script src="static/js/walkthrough.js?v=202611201215"></script>
 </body>
 </html>
