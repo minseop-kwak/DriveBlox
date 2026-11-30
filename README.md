@@ -20,9 +20,10 @@ Subrata Kumar Kundu<sup>2</sup> &nbsp;·&nbsp;
 </p>
 
 <p>
-<a href="https://drive.google.com/file/d/10sKukRx3db0wICJ-euGcL2CyG-fQ4p30/view?usp=sharing"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Paper"></a>
-<a href="https://minseop-kwak.github.io/DriveBlox/"><img src="https://img.shields.io/badge/Project-Page-c2552d?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
-<img src="https://img.shields.io/badge/%F0%9F%A4%97%20Checkpoints-Coming%20soon-f5c242?style=for-the-badge" alt="Hugging Face checkpoints: coming soon">
+<a href="https://minseop-kwak.github.io/DriveBlox/"><img src="https://img.shields.io/badge/Project-Web-4c9b2e" alt="Project page"></a>
+<a href="https://drive.google.com/file/d/10sKukRx3db0wICJ-euGcL2CyG-fQ4p30/view?usp=sharing"><img src="https://img.shields.io/badge/Paper-PDF-c4403b" alt="Paper (PDF)"></a>
+<img src="https://img.shields.io/badge/arXiv-Coming%20soon-b31b1b?logo=arxiv&logoColor=white" alt="arXiv: coming soon">
+<img src="https://img.shields.io/badge/Hugging%20Face-Coming%20soon-e07b33?logo=huggingface&logoColor=white" alt="Hugging Face checkpoints: coming soon">
 </p>
 
 </div>
