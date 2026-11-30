@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
   <link rel="preload" as="image" href="videos/results/appearance/av2-8184-b/grid.jpg?v=202611251100" fetchpriority="high">
-  <link rel="stylesheet" href="static/css/style.css?v=202611252400">
+  <link rel="stylesheet" href="static/css/style.css?v=202611300130">
   <link rel="stylesheet" href="static/css/walkthrough.css?v=202611191956">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPQXH98C"></script>
@@ -159,10 +159,6 @@ car = scene.car(<span class="s">"veh017"</span>, size,
     <h3 class="sub">Video to Blocks-level Code World</h3>
     <p class="desc">The input video, the reconstructed blocks world, and bird's-eye views at near and far range.</p>
     <div class="compare" data-set="sceneclaw"></div>
-
-    <h3 class="sub" id="codeworld-edits">Code-World Scenario Generation and Instance Manipulation</h3>
-    <p class="desc">One vehicle of a recorded scene is edited in its code world (top: original, bottom: edited), and DriveBlox generates both scenarios from the same real first frame. In the bird's-eye view, the edited vehicle's path is drawn in magenta and its original footprint as a dashed outline.</p>
-    <div class="compare" data-set="codeworld-edit"></div>
   </div>
 </section>
 
@@ -184,14 +180,16 @@ car = scene.car(<span class="s">"veh017"</span>, size,
     <div class="compare" data-set="lyft-matched"></div>
     <p class="note footnote-note"><b>Frame rate.</b> The real video is recorded at 5 Hz and shown with frames held to match the 12 Hz generations.</p>
 
-    <h3 class="sub" id="zero-shot">Zero-Shot Out-of-Domain Generation</h3>
+    <div class="subsection tight" id="zero-shot-group">
+    <h3 class="sub sub-group" id="zero-shot">Zero-Shot Out-of-Domain Generation</h3>
     <p class="desc">Blocks-world conditioned driving video generation allows for powerful controllability and robustness, enabling the video model to generate zero-shot for out-of-domain viewpoints and various counterfactual scenarios, <strong>without being fine-tuned on any such data.</strong></p>
-    <h3 class="sub" id="zero-shot-counterfactual">Counterfactual Scenario Generation</h3>
+    <h4 class="sub-minor" id="zero-shot-counterfactual">Counterfactual Scenario Generation</h4>
     <p class="desc">Vehicle fires, smoke and jaywalking pedestrians, generated from edited blocks worlds of real drives.</p>
     <div class="compare" data-set="zeroshot-counterfactual"></div>
-    <h3 class="sub" id="zero-shot-aerial">Out-of-Domain Camera View Generation (Aerial Views)</h3>
+    <h4 class="sub-minor" id="zero-shot-aerial">Out-of-Domain Camera View Generation (Aerial Views)</h4>
     <p class="desc">The camera rises from the driver's view to an aerial view never seen in training.</p>
     <div class="compare" data-set="zeroshot-aerial"></div>
+    </div>
   </div>
 </section>
 

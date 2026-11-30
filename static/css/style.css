@@ -781,3 +781,8 @@ footer .wrap { display: flex; justify-content: center; }
   .g-gl.tr, .g-gl.br { right: 6px; }
   .g-gl.in { top: calc(62.3% + 4px); }
 }
+
+/* 03 zero-shot group (11-30): one larger heading, the two experiments close under it */
+.subsection.tight .sub-group + .desc { margin-bottom: 0; }
+.subsection.tight .sub-minor { margin-top: clamp(30px, 3.4vw, 40px); }
+.subsection.tight .sub-group + .desc + .sub-minor { margin-top: 18px; }
