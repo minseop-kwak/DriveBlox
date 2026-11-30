@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
   <link rel="preload" as="image" href="videos/results/appearance/av2-8184-b/grid.jpg?v=202611251100" fetchpriority="high">
-  <link rel="stylesheet" href="static/css/style.css?v=202611300130">
+  <link rel="stylesheet" href="static/css/style.css?v=202611300200">
   <link rel="stylesheet" href="static/css/walkthrough.css?v=202611191956">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPQXH98C"></script>
@@ -131,7 +131,15 @@
       <div class="card">
         <p class="card-k">(a) Perception</p>
         <h4>Off-the-shelf tools, called on demand</h4>
-        <svg class="tool-ring" viewBox="0 0 360 226" role="img" aria-label="The LLM agent calls six off-the-shelf perception tools: Depth Anything 3, Mask2Former, SAM3, WildDet3D, RTMPose, Mapillary lanes"><circle class="ring" cx="180" cy="112" r="66"/><line class="spoke" x1="180" y1="112" x2="180.0" y2="46.0"/><line class="spoke" x1="180" y1="112" x2="237.2" y2="79.0"/><line class="spoke" x1="180" y1="112" x2="237.2" y2="145.0"/><line class="spoke" x1="180" y1="112" x2="180.0" y2="178.0"/><line class="spoke" x1="180" y1="112" x2="122.8" y2="145.0"/><line class="spoke" x1="180" y1="112" x2="122.8" y2="79.0"/><circle class="dot" cx="180.0" cy="46.0" r="6"/><text x="180.0" y="32.0" text-anchor="middle">Depth Anything 3</text><circle class="dot" cx="237.2" cy="79.0" r="6"/><text x="249.2" y="83.0" text-anchor="start">Mask2Former</text><circle class="dot" cx="237.2" cy="145.0" r="6"/><text x="249.2" y="149.0" text-anchor="start">SAM3</text><circle class="dot" cx="180.0" cy="178.0" r="6"/><text x="180.0" y="200.0" text-anchor="middle">WildDet3D</text><circle class="dot" cx="122.8" cy="145.0" r="6"/><text x="110.8" y="149.0" text-anchor="end">RTMPose</text><circle class="dot" cx="122.8" cy="79.0" r="6"/><text x="110.8" y="83.0" text-anchor="end">Mapillary lanes</text><circle class="hub" cx="180" cy="112" r="30"/><text class="hub-t" x="180" y="109" text-anchor="middle">LLM</text><text class="hub-t" x="180" y="124" text-anchor="middle">agent</text></svg>
+        <p class="card-lead">The agent calls these models from its Python kernel only when a step needs them, and reads their outputs as evidence. None of them is trained or fine-tuned for DriveBlox. Shown: their outputs on one frame.</p>
+        <div class="tool-grid">
+          <figure class="tool"><img src="static/images/tools/da3.jpg?v=202611300200" alt="Depth Anything 3 output on a driving frame" loading="lazy" decoding="async" width="480" height="320"><figcaption><b>Depth Anything 3</b><span>Metric depth: how far away the road, cars and facades are</span></figcaption></figure>
+          <figure class="tool"><img src="static/images/tools/m2f.jpg?v=202611300200" alt="Mask2Former output on a driving frame" loading="lazy" decoding="async" width="480" height="320"><figcaption><b>Mask2Former</b><span>Semantic segmentation: road, sidewalk, buildings, vegetation, sky</span></figcaption></figure>
+          <figure class="tool"><img src="static/images/tools/sam3.jpg?v=202611300200" alt="SAM 3 output on a driving frame" loading="lazy" decoding="async" width="480" height="320"><figcaption><b>SAM 3</b><span>Text-prompted masks and tracks for vehicles, people and signs</span></figcaption></figure>
+          <figure class="tool"><img src="static/images/tools/wd3d.jpg?v=202611300200" alt="WildDet3D output on a driving frame" loading="lazy" decoding="async" width="480" height="320"><figcaption><b>WildDet3D</b><span>Monocular 3D boxes: size and heading of vehicles and people</span></figcaption></figure>
+          <figure class="tool"><img src="static/images/tools/pose.jpg?v=202611300200" alt="RTMPose output on a driving frame" loading="lazy" decoding="async" width="480" height="320"><figcaption><b>RTMPose</b><span>Body keypoints for every pedestrian</span></figcaption></figure>
+          <figure class="tool"><img src="static/images/tools/vistas.jpg?v=202611300200" alt="Mapillary Vistas output on a driving frame" loading="lazy" decoding="async" width="480" height="320"><figcaption><b>Mapillary Vistas</b><span>Lane and crosswalk markings</span></figcaption></figure>
+        </div>
       </div>
       <div class="card">
         <p class="card-k">(b) Closed-loop agent tool call</p>
