@@ -1,7 +1,6 @@
 {
  "id": "codeedit-merge",
  "title": "Code-world edit: a passing car merges into the ego lane",
- "subtitle": "Lyft Level 5, daytime urban arterial · model window 185 frames at 12 Hz (15.3 s) · single agent session (Claude Opus 5.5)",
  "task": "Edit the scenario in code: the car overtaking the ego on the left merges right into the ego lane ahead of the ego.",
  "inputs": [
   {

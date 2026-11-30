@@ -146,7 +146,12 @@
   function fbTime(st) {
     return 3200 + (st.text || "").length * 30 + (st.kv || []).length * 650 + (st.media || []).length * 2300;
   }
+  var SPEED = 4;   // user 11-30: the session must play much quicker (214 s -> ~54 s); every slide and its typing scale together
   function timing(sl) {
+    var t = timing0(sl);
+    return { dur: t.dur / SPEED, reveal: t.reveal / SPEED };
+  }
+  function timing0(sl) {
     // returns {dur, reveal}: total time on screen, and when the feedback half appears
     var st = sl.step || sl.code;
     if (st.duration && sl.kind !== "pair") return { dur: +st.duration, reveal: 0 };

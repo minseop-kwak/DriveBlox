@@ -1,7 +1,6 @@
 {
  "id": "codeedit-left-turn",
  "title": "Code-world edit: a crossing car turns left instead of going straight",
- "subtitle": "Lyft Level 5, Palo Alto, daytime · 25 s at 5 Hz, canvas at 12 Hz · single agent session (Claude Opus 5.5)",
  "task": "Edit the scenario in code: a crossing car turns left into the ego's road instead of driving straight through the junction.",
  "inputs": [
   {

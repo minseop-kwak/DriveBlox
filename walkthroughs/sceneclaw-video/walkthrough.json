@@ -1,7 +1,6 @@
 {
  "id": "sceneclaw-video",
  "title": "SceneClaw: from a driving video to a 4D code world",
- "subtitle": "Waymo Open Dataset, San Francisco, daytime · 199 frames at 10 fps · single agent session (v23.6)",
  "task": "Reconstruct this driving clip as an editable 4D blocks world.",
  "inputs": [
   {

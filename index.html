@@ -81,7 +81,7 @@
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
     <a href="#abstract">Overview</a>
-    <a href="#real2sim">Video → Code World</a>
+    <a href="#real2sim">Observation → Code World</a>
     <a href="#generation">Blocks-World Generation</a>
     <a href="#sim2real">Instance-Level KV Memory</a>
     <a href="#bibtex">BibTeX</a>
@@ -117,15 +117,15 @@
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="kicker"><span class="kn">02</span> Video → Code World</p>
-        <h2 class="sec-title">Video to Code World via a Closed-Loop Agentic Pipeline</h2>
+        <p class="kicker"><span class="kn">02</span> Observation → Code World</p>
+        <h2 class="sec-title">Observation to Code World via a Closed-Loop Agentic Pipeline</h2>
       </div>
       <p class="sec-lede">
         A <strong>training-free</strong>, closed-loop LLM agent, inspired by SpatialClaw, operates in a stateful Python kernel: it calls off-the-shelf perception models, inspects the intermediate results, and revises the world until it agrees with the observation, without ground-truth labels or poses.
       </p>
     </div>
 
-    <div class="walkthrough" data-src="walkthroughs/sceneclaw-video/walkthrough.json"></div>
+    <div class="walkthrough" data-src="walkthroughs/sceneclaw-video/walkthrough.json?v=202611300700"></div>
 
     <div class="cols">
       <div class="card">
@@ -164,7 +164,7 @@ car = scene.car(<span class="s">"veh017"</span>, size,
       </div>
     </div>
 
-    <h3 class="sub">Video to Blocks-level Code World</h3>
+    <h3 class="sub">Observation to Blocks Code World</h3>
     <p class="desc">The input video, the reconstructed blocks world, and bird's-eye views at near and far range.</p>
     <div class="compare" data-set="sceneclaw"></div>
   </div>
@@ -186,7 +186,6 @@ car = scene.car(<span class="s">"veh017"</span>, size,
     <h3 class="sub" id="matched-comparison">Video Generation from a Blocks World</h3>
     <p class="desc">Driving video generated from the blocks-world condition by DriveBlox, both with and without initial frames, on zero-shot Lyft-L5 dataset. Comparative baselines used GT HD Map and all their native conditions. DriveBlox shows superior performance.</p>
     <div class="compare" data-set="lyft-matched"></div>
-    <p class="note footnote-note"><b>Frame rate.</b> The real video is recorded at 5 Hz and shown with frames held to match the 12 Hz generations.</p>
 
     <div class="subsection tight" id="zero-shot-group">
     <h3 class="sub sub-group" id="zero-shot">Zero-Shot Out-of-Domain Generation</h3>
@@ -291,7 +290,7 @@ car = scene.car(<span class="s">"veh017"</span>, size,
   </div>
 </footer>
 
-<script src="static/js/main.js?v=202611290100"></script>
-<script src="static/js/walkthrough.js?v=202611201215"></script>
+<script src="static/js/main.js?v=202611300700"></script>
+<script src="static/js/walkthrough.js?v=202611300700"></script>
 </body>
 </html>

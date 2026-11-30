@@ -1,7 +1,6 @@
 {
  "id": "codeedit-lane-change",
  "title": "Code-world edit: a left lane change ahead of the ego",
- "subtitle": "Lyft Level 5, Palo Alto, daytime · 25 s, 126 keyframes at 5 Hz, canvas at 12 Hz · single agent session (Claude Opus 5.5)",
  "task": "Edit the scenario in code: the car ahead of the ego changes one lane to the left and continues straight.",
  "inputs": [
   {

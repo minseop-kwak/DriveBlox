@@ -1,7 +1,6 @@
 {
  "id": "codeedit-right-turn",
  "title": "Code-world edit: a straight crossing becomes a right turn",
- "subtitle": "Lyft Level 5, daytime signalised intersection · 5 Hz code world, 12 Hz conditioning canvas · single agent session (Claude Opus 5.5)",
  "task": "Edit the scenario in code: the car waiting ahead at the red light turns right onto the cross street instead of going straight.",
  "inputs": [
   {

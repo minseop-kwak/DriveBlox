@@ -1,7 +1,6 @@
 {
  "id": "codeedit-cut-in",
  "title": "Code-world edit: a cut-in with a safe gap",
- "subtitle": "Lyft Level 5, suburban arterial, daytime · 126 keyframes at 5 Hz, rendered at 12 Hz · single agent session (Claude Opus 5.5)",
  "task": "Edit the scenario in code: the car overtaking in the adjacent lane merges into the ego lane ahead of the ego with a safe gap.",
  "inputs": [
   {
