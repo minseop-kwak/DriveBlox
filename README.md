@@ -1,8 +1,6 @@
 <div align="center">
 
-<h1><img src="assets/logo.svg" height="44" align="top" alt=""> DriveBlox</h1>
-
-<h3>Driving Video Generation from Blocks Code World with Instance-Level Memory</h3>
+<img src="assets/title.png" width="100%" alt="DriveBlox: Driving Video Generation from Blocks Code World with Instance-Level Memory">
 
 <p>
 <a href="https://mskwak01.github.io">Min-Seop Kwak</a><sup>3*</sup> &nbsp;·&nbsp;
