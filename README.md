@@ -26,68 +26,125 @@ Subrata Kumar Kundu<sup>2</sup> &nbsp;·&nbsp;
 
 </div>
 
-Official code for **DriveBlox**, a driving world model that generates video from an editable **blocks code world**.
+Official code for **DriveBlox**, a driving world model that turns a real driving video into an editable **blocks code world** and generates photorealistic video from it.
+
+> [!NOTE]
+> The code and checkpoints are being prepared for release (see the [release plan](#release-plan)). The commands below are the release interface.
 
 <div align="center">
-  <a href="https://minseop-kwak.github.io/DriveBlox/"><img src="assets/teaser.webp" alt="Generated driving videos and their blocks-world conditions" width="100%"></a>
-  <br><sub>Left of the light line: the blocks-world condition. Right: the video DriveBlox generates from it.</sub>
+  <a href="https://minseop-kwak.github.io/DriveBlox/"><img src="assets/teaser.webp" alt="DriveBlox teaser: blocks-world conditions and the videos generated from them" width="100%"></a>
 </div>
 
-<br>
+What if every object in a driving scene were a block you could move with code? DriveBlox has three parts. **SceneClaw**, a training-free LLM agent, runs closed-loop in a persistent Python kernel. It calls off-the-shelf perception models and turns a real driving video into `scene_world.py`, a blocks code world of buildings, vegetation, lanes, signs, and every vehicle and pedestrian with a persistent ID, size and trajectory. A video model built on [NVIDIA Cosmos-Predict2.5](https://github.com/nvidia-cosmos/cosmos-predict2.5) is conditioned on the view-space rendering of that world: the blocks fix the content and the text prompt sets the appearance. An **instance-level KV memory** keeps each object consistent when it comes back into view over minute-long drives.
 
-Almost every object in a driving scene can be abstracted as a 3D block. DriveBlox builds on this in three steps:
+## Getting started
 
-1. **Observation to blocks code world.** A training-free, closed-loop LLM agent turns a real driving video, or a single image, into a **blocks code world**: a Python scene file of buildings, vegetation, lanes and signs, and every vehicle and pedestrian with a persistent ID, size and trajectory.
-2. **Blocks-world conditioned generation.** A video model conditioned on the view-space rendering of that world generates photorealistic driving video. The blocks fix where everything is and how it moves, and text controls appearance. Edit the code (a cut-in, a fire, rain, an aerial camera) and you get a new video, zero-shot, without fine-tuning on such data.
-3. **Instance-level memory.** Each object's tokens are stored by its ID, so buildings and vehicles stay consistent when they come back into view, even after long stretches out of sight.
+### Step 1. Installation
 
-<div align="center">
-  <img src="assets/teaser_figure.png" alt="DriveBlox overview" width="100%">
-</div>
+```bash
+git clone https://github.com/minseop-kwak/DriveBlox.git
+cd DriveBlox
+uv python install
+uv sync --extra=cu128        # CUDA 12.8
+source .venv/bin/activate
+```
 
-<p align="center">
-  <b>▶ Watch the overview video on the <a href="https://minseop-kwak.github.io/DriveBlox/">project page</a>.</b>
-</p>
+For environment details and troubleshooting, please refer to the [cosmos repository setup guide](https://github.com/nvidia-cosmos/cosmos-predict2.5/blob/main/docs/setup.md).
 
-## Observation to Blocks Code World
+Video generation has been tested on NVIDIA L40S (48 GB) and RTX PRO 6000 Blackwell (96 GB) GPUs.
 
-<div align="center"><img src="assets/scan.webp" alt="A real frame becomes its blocks code world and bird's-eye view" width="88%"></div>
+### Step 2. Download checkpoint & sample data
 
-An LLM agent runs closed-loop in a persistent kernel with tool calls, using code as its world interface. It calls off-the-shelf perception models (Depth Anything 3, Mask2Former, SAM 3, WildDet3D, RTMPose, lane detection), renders its world back onto the image and a bird's-eye view, compares it with the video, and revises. No ground-truth labels or poses are needed. The result is `scene_world.py`, a scene you can read, edit and re-render.
+> The checkpoint is a derivative of NVIDIA Cosmos-Predict2.5 and is subject to the
+> [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
 
-## Blocks-World Conditioned Video Generation
+| | Hugging Face |
+|---|---|
+| DriveBlox checkpoint (`driveblox.pt`, bf16, ~5.2 GB) | coming soon |
+| Sample blocks worlds (`samples/`: canvases, first frames, prompts) | coming soon |
 
-<div align="center"><img src="assets/weather.webp" alt="One blocks world, four text prompts" width="88%"></div>
+```bash
+# Checkpoint  -> checkpoints/driveblox.pt
+huggingface-cli download minseop-kwak/DriveBlox driveblox.pt --local-dir checkpoints
 
-Conditioned on the blocks world's view-space rendering, the video model keeps the scene's content while text controls its appearance: one blocks world, four prompts.
+# Sample data  -> data/samples/
+huggingface-cli download minseop-kwak/DriveBlox --include "samples/*" --local-dir data
+```
 
-## Code-World Editing
+### Step 3. Run a demo
 
-<div align="center"><img src="assets/edit.webp" alt="A vehicle edited in the code world: original and edited blocks worlds and generations" width="80%"></div>
+The demo renders one blocks world from a real Argoverse 2 drive and generates it under four prompts.
 
-The code world is plain Python, so a scenario edit is a few lines of code. The model then generates both versions from the same real first frame (shown at 2× speed).
+```bash
+SAMPLE=data/samples/av2_downtown CKPT=checkpoints/driveblox.pt bash scripts/generate.sh
+```
+
+Output goes to `outputs/av2_downtown/`:
+
+- `clear.mp4`, `rain.mp4`, `snow.mp4`, `sunset.mp4`: one generated video per prompt
+- `grid.mp4`: the four videos in a 2×2 grid around the shared blocks-world condition
+
+| Prompt | Conditioning |
+|---|---|
+| `clear` | the scene's prompt, real first frame |
+| `rain`, `snow`, `sunset` | the scene's prompt plus one weather sentence, no first frame |
+
+<div align="center"><img src="assets/demo_weather.webp" alt="Demo output: one blocks world, four prompts" width="100%"></div>
+
+### Step 4. Run on your own video
+
+**4.1 Build the blocks code world.** SceneClaw needs a front-camera driving video (or a single image) and an
+[Anthropic API key](https://console.anthropic.com/). It runs its perception models (Depth Anything 3, SAM 3, Mask2Former, WildDet3D, RTMPose)
+in a separate environment.
+
+```bash
+export ANTHROPIC_API_KEY=...
+VIDEO=/path/to/front_camera.mp4 OUT=worlds/my_drive bash scripts/sceneclaw.sh
+# -> worlds/my_drive/{scene_world.py, canvas.mp4, bev.mp4}
+```
+
+**4.2 Edit the world (optional).** `scene_world.py` is plain Python. Move, add or remove agents, then re-render the canvas:
 
 ```python
-# illustrative: the editing API ships with the code release
 car = scene.agent("veh017")
 car.lane_change(-3.2, t0=20, t1=40)   # cut in: 3.2 m to its right, keyframes 20 -> 40
-scene.clone("veh017", "veh017_b")     # add another vehicle with the same size and route
+scene.clone("veh017", "veh017_b")     # another vehicle with the same size and route
 scene.remove("ped004")                # take a pedestrian out
 ```
 
-## Instance-Level KV Memory
+```bash
+WORLD=worlds/my_drive FPS=24 bash scripts/render_world.sh      # -> worlds/my_drive/canvas.mp4
+```
 
-<div align="center"><img src="assets/memory.webp" alt="The white van returns after 41 seconds out of view, recalled from its instance memory" width="88%"></div>
+**4.3 Generate.**
 
-Instead of caching every past frame, DriveBlox keeps a few key/value observations per object ID and recalls them when the object returns. Over a 55 s drive this stores **15× fewer KV tokens** than dense KV caching, and each chunk needs **24× less K/V memory and compute**.
+```bash
+CANVAS=worlds/my_drive/canvas.mp4 FIRST_FRAME=worlds/my_drive/first_frame.png \
+    PROMPT="A city street at sunset, warm light and long shadows" \
+    CKPT=checkpoints/driveblox.pt bash scripts/generate.sh
+# -> outputs/my_drive/{generated.mp4, visualization.mp4}
+```
+
+`visualization.mp4` shows `[blocks-world condition | generated]` side by side.
+
+### Long-horizon generation
+
+Long drives are generated chunk by chunk. With `MEMORY=instance`, each object's key/value observations are stored by its
+ID and recalled when it returns. Over a 55 s drive this caches 15× fewer KV tokens than dense KV caching and reads 24× less
+K/V memory per chunk.
+
+```bash
+CANVAS=worlds/my_drive/canvas.mp4 MEMORY=instance CKPT=checkpoints/driveblox_memory.pt bash scripts/generate.sh
+```
 
 ## Release plan
 
 - [x] Project page
 - [ ] Paper on arXiv
 - [ ] Inference code and DriveBlox checkpoint (Hugging Face)
-- [ ] SceneClaw: the video-to-blocks-code-world agent
-- [ ] Code-world editing tools and examples
+- [ ] Sample blocks worlds and the demo
+- [ ] SceneClaw: video to blocks code world
+- [ ] Code-world editing and canvas rendering
 - [ ] Instance-level KV memory for long-horizon generation
 
 ## Citation
