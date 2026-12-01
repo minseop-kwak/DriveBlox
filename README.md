@@ -10,7 +10,7 @@
 <a href="https://hyelinnam.github.io">Hyelin Nam</a><sup>1</sup> &nbsp;·&nbsp;
 <a href="https://devinluo27.github.io">Yunhao Luo</a><sup>1</sup> &nbsp;·&nbsp;
 <a href="https://abbaraju7.github.io">Praveen Abbaraju</a><sup>2</sup> &nbsp;·&nbsp;
-Subrata Kumar Kundu<sup>2</sup> &nbsp;·&nbsp;
+Subrata Kumar Kundu<sup>2</sup><br>
 <a href="https://cvlab.kaist.ac.kr/">Seungryong Kim</a><sup>3</sup> &nbsp;·&nbsp;
 <a href="https://jjparkcv.github.io">Jeong Joon Park</a><sup>1</sup>
 </p>
@@ -35,7 +35,7 @@ Official code for **DriveBlox**, a driving world model that turns a real driving
 > The code and checkpoints are being prepared for release (see the [release plan](#release-plan)). The commands below are the release interface.
 
 <div align="center">
-  <a href="https://minseop-kwak.github.io/DriveBlox/"><img src="assets/teaser.webp" alt="DriveBlox teaser: blocks-world conditions and the videos generated from them" width="100%"></a>
+  <a href="https://minseop-kwak.github.io/DriveBlox/"><img src="assets/teaser_figure.webp" alt="DriveBlox overview: (I) observation to code blocks world with a closed-loop agent, (II) blocks-world conditioned video generation, (III) instance-level persistent memory" width="100%"></a>
 </div>
 
 What if every object in a driving scene were a block you could move with code? DriveBlox has three parts. **SceneClaw**, a training-free LLM agent, runs closed-loop in a persistent Python kernel. It calls off-the-shelf perception models and turns a real driving video into `scene_world.py`, a blocks code world of buildings, vegetation, lanes, signs, and every vehicle and pedestrian with a persistent ID, size and trajectory. A video model built on [NVIDIA Cosmos-Predict2.5](https://github.com/nvidia-cosmos/cosmos-predict2.5) is conditioned on the view-space rendering of that world: the blocks fix the content and the text prompt sets the appearance. An **instance-level KV memory** keeps each object consistent when it comes back into view over minute-long drives.
