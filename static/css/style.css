@@ -583,6 +583,10 @@ footer .wrap { display: flex; justify-content: center; }
 
 /* overview summary video sits between the header and the step cards */
 .explainer.summary { margin-bottom: 28px; }
+/* overview teaser figure (in place of the summary video since 12-01): white card, click opens the full-size image */
+.teaser-fig { margin: 0 0 28px; padding: clamp(6px, 1.2vw, 14px); background: #fff; border: 1px solid rgb(80 50 20 / .12); border-radius: var(--radius); box-shadow: 0 14px 40px -28px rgb(80 50 20 / .3); }
+.teaser-fig a { display: block; cursor: zoom-in; }
+.teaser-fig img { display: block; width: 100%; height: auto; }
 .author-list sup .fn { margin-left: 1px; }
 .footnote { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
 .footnote sup { color: var(--accent-ink); font-weight: 600; margin-right: 2px; }
