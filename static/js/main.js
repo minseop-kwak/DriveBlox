@@ -1141,7 +1141,27 @@ document.addEventListener('click', e => {
   timer = setTimeout(settle, 900);
 });
 
+/* ---------- overview: Figure | Video tabs ---------- */
+
+function buildOverviewTabs(root) {
+  const btns = [...root.querySelectorAll('[role="tab"]')];
+  const panels = btns.map(b => document.getElementById(b.getAttribute('aria-controls')));
+  const activate = (i, focus) => {
+    btns.forEach((b, j) => { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+    panels.forEach((p, j) => (p.hidden = j !== i));    // a hidden video pauses itself (its observer sees it leave)
+    if (focus) btns[i].focus();
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => activate(i));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); activate((i + d + btns.length) % btns.length, true); }
+    });
+  });
+}
+
 document.querySelectorAll('.toc').forEach(buildToc);
+document.querySelectorAll('.ov-tabs').forEach(buildOverviewTabs);
 document.querySelectorAll('.compare').forEach(buildCompare);
 document.querySelectorAll('.hero .wipe').forEach(buildWipe);
 document.querySelectorAll('.gallery').forEach(buildGallery);

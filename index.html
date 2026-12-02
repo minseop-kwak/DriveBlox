@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
   <link rel="preload" as="image" href="videos/results/appearance/av2-8184-b/grid.jpg?v=202611251100" fetchpriority="high">
-  <link rel="stylesheet" href="static/css/style.css?v=202612010300">
+  <link rel="stylesheet" href="static/css/style.css?v=202612011000">
   <link rel="stylesheet" href="static/css/walkthrough.css?v=202611191956">
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WPQXH98C"></script>
@@ -116,9 +116,20 @@
       </ol>
     </div>
 
-    <figure class="teaser-fig">
-      <a href="static/images/teaser.webp?v=202612010300" target="_blank" rel="noopener"><img src="static/images/teaser.webp?v=202612010300" width="3450" height="1593" loading="lazy" alt="DriveBlox overview. I. Observation to code blocks world: from a full video or an initial image, a closed-loop agent with code as its world interface builds a code-defined blocks world. II. Blocks-world conditioned video generation: driving video, weather and lighting, aerial camera and counterfactual scenarios. III. Instance-level persistent memory: a white van that leaves the view for 41 seconds returns consistent, with 24x less KV memory and compute per chunk and a 15x smaller cache than dense KV."></a>
-    </figure>
+    <div class="ov-tabs">
+      <div class="tabs" role="tablist" aria-label="Overview">
+        <button class="tab" type="button" role="tab" id="ov-tab-fig" aria-controls="ov-fig" aria-selected="true">Overview Figure</button>
+        <button class="tab" type="button" role="tab" id="ov-tab-vid" aria-controls="ov-vid" aria-selected="false" tabindex="-1">Overview Video</button>
+      </div>
+      <div class="panel" role="tabpanel" id="ov-fig" aria-labelledby="ov-tab-fig">
+        <figure class="teaser-fig">
+          <a href="static/images/teaser.webp?v=202612010300" target="_blank" rel="noopener"><img src="static/images/teaser.webp?v=202612010300" width="3450" height="1593" loading="lazy" alt="DriveBlox overview. I. Observation to code blocks world: from a full video or an initial image, a closed-loop agent with code as its world interface builds a code-defined blocks world. II. Blocks-world conditioned video generation: driving video, weather and lighting, aerial camera and counterfactual scenarios. III. Instance-level persistent memory: a white van that leaves the view for 41 seconds returns consistent, with 24x less KV memory and compute per chunk and a 15x smaller cache than dense KV."></a>
+        </figure>
+      </div>
+      <div class="panel" role="tabpanel" id="ov-vid" aria-labelledby="ov-tab-vid" hidden>
+        <div class="explainer summary" data-autostart="1" data-src="videos/explainer/00-summary.mp4?v=202611301010" data-poster="videos/explainer/00-summary.jpg?v=202611300630" data-label="Overview video · DriveBlox end to end"></div>
+      </div>
+    </div>
 
     <h3 class="sub" id="overview-memory">Instance-level KV Memory Based Long-Horizon Generation</h3>
     <p class="desc"><strong>Question: What happens after a U-turn?</strong> Comparative models (e.g. OmniDreams) forget and completely re-generate the path it just came through, but DriveBlox retains the structure and appearance of previous chunks' frames due to efficient instance-level KV memory.</p>
@@ -305,7 +316,7 @@ car = scene.car(<span class="s">"veh017"</span>, size,
   </div>
 </footer>
 
-<script src="static/js/main.js?v=202611300700"></script>
+<script src="static/js/main.js?v=202612011000"></script>
 <script src="static/js/walkthrough.js?v=202611300700"></script>
 </body>
 </html>
