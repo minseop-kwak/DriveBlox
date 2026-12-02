@@ -112,6 +112,12 @@ const SETS = {
       [['condition', 'Blocks-World Condition'], ['real', 'Real Video'], ['ours', '+ Warped RoPE (Ours)']],
       [['no-kv', 'Baseline (No KV Memory)'], ['naive-kv', '+ Naïve KV Caching'], ['instance-kv', '+ Instance-level Caching']],
     ],
+    // phone: rows of 2 (a row of 3 wraps 2 + 1); the ablation steps in order
+    phoneRows: [
+      [['condition', 'Blocks-World Condition'], ['real', 'Real Video']],
+      [['no-kv', 'Baseline (No KV Memory)'], ['naive-kv', '+ Naïve KV Caching']],
+      [['instance-kv', '+ Instance-level Caching'], ['ours', '+ Warped RoPE (Ours)']],
+    ],
   },
 
 
@@ -158,6 +164,12 @@ const SETS = {
     rows: [
       [['condition', 'Blocks-World Condition'], ['real', 'Real Video'], ['ours-noff', 'DriveBlox (Ours, No Initial Frame)']],
       [['dreamforge', 'DreamForge'], ['magicdrive-v2', 'MagicDrive-V2'], ['ours', 'DriveBlox (Ours)']],
+    ],
+    // phone: rows of 2 (a row of 3 wraps 2 + 1): inputs, baselines, ours
+    phoneRows: [
+      [['condition', 'Blocks-World Condition'], ['real', 'Real Video']],
+      [['dreamforge', 'DreamForge'], ['magicdrive-v2', 'MagicDrive-V2']],
+      [['ours-noff', 'DriveBlox (Ours, No Initial Frame)'], ['ours', 'DriveBlox (Ours)']],
     ],
   },
 
