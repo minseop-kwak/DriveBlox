@@ -130,7 +130,7 @@ const SETS = {
     rows: [[['condition', 'Blocks-World Condition'], ['ours', 'DriveBlox (Ours)']]],
   },
 
-  /* Zero-shot out-of-domain generation (section 02): the gallery's own Flying View and Counterfactual Incidents clips */
+  /* Zero-shot out-of-domain generation (section 02): the gallery's own Zero-Shot Aerial View and Counterfactual Incidents clips */
   'zeroshot-aerial': {
     dir: 'videos/results/flying-view',
     phone: ['canvas', 'generated'],
@@ -788,13 +788,6 @@ const GALLERY = {
       // DriveBlox (Ours) results of "Video Generation from a Blocks World" (lyft-matched scenes 1-8), full resolution
       'lyft-01', 'lyft-02', 'lyft-03', 'lyft-04', 'lyft-05', 'lyft-06', 'lyft-07', 'lyft-08',
     ] },
-    { id: 'flying-view', name: 'Flying View Generation', items: [
-      'nusc-0559-rise',
-      'lyft-a007-rise',
-      'av2-5763-rise',
-      'av2-8184-rise',
-      'nusc-0103-rise',
-    ] },
     { id: 'vehicle-motion', name: 'Counterfactual Motions', items: [
       'lyft-a009-overspeed-spin',
       'nusc-0521-spin',
@@ -817,6 +810,13 @@ const GALLERY = {
     // DriveBlox (Ours) results of "Long-Horizon Driving Video Generation with Instance Consistency", every frame at 3x speed
     { id: 'persistence', name: 'Long-Horizon Generation', cap: 'Drag to compare the blocks-world condition with the generated video. Minute-long generations, played at 3\u00d7 speed.', items: [
       'uturn-01', 'uturn-02', 'uturn-03', 'straight-01', 'straight-02', 'straight-03',
+    ] },
+    { id: 'flying-view', name: 'Zero-Shot Aerial View', items: [
+      'nusc-0559-rise',
+      'lyft-a007-rise',
+      'av2-5763-rise',
+      'av2-8184-rise',
+      'nusc-0103-rise',
     ] },
   ],
 };
