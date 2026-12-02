@@ -130,7 +130,7 @@ const SETS = {
     rows: [[['condition', 'Blocks-World Condition'], ['ours', 'DriveBlox (Ours)']]],
   },
 
-  /* Zero-shot out-of-domain generation (section 02): the gallery's own Zero-Shot Aerial View and Counterfactual Incidents clips */
+  /* Zero-shot out-of-domain generation (section 02): the gallery's own Zero-Shot Aerial View Generation and Counterfactual Incidents clips */
   'zeroshot-aerial': {
     dir: 'videos/results/flying-view',
     phone: ['canvas', 'generated'],
@@ -811,7 +811,7 @@ const GALLERY = {
     { id: 'persistence', name: 'Long-Horizon Generation', cap: 'Drag to compare the blocks-world condition with the generated video. Minute-long generations, played at 3\u00d7 speed.', items: [
       'uturn-01', 'uturn-02', 'uturn-03', 'straight-01', 'straight-02', 'straight-03',
     ] },
-    { id: 'flying-view', name: 'Zero-Shot Aerial View', items: [
+    { id: 'flying-view', name: 'Zero-Shot Aerial View Generation', items: [
       'nusc-0559-rise',
       'lyft-a007-rise',
       'av2-5763-rise',
