@@ -1183,6 +1183,96 @@ function buildOverviewTabs(root) {
   });
 }
 
+/* ---------- 04 results charts: bar tooltips + the cache-size line chart (drawn at its real width) ---------- */
+
+function buildKvCharts(root) {
+  const tip = el('div', 'kvc-tip', { role: 'tooltip' });
+  tip.hidden = true;
+  document.body.append(tip);
+  const show = (text, x, y) => {
+    tip.textContent = text;
+    tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2))}px`;
+    tip.style.top = `${Math.max(8, y - r.height - 10)}px`;
+  };
+  const hide = () => { tip.hidden = true; };
+  addEventListener('scroll', hide, { passive: true });
+  root.querySelectorAll('.hb[data-tip]').forEach(b => {
+    const at = () => { const r = b.querySelector('.hb-t i').getBoundingClientRect(); show(b.dataset.tip, r.right, r.top); };
+    b.addEventListener('pointerenter', at);
+    b.addEventListener('pointerleave', hide);
+    b.addEventListener('focus', at);
+    b.addEventListener('blur', hide);
+  });
+  root.querySelectorAll('.cache[data-series]').forEach(box => drawCache(box, show, hide));
+}
+
+function drawCache(box, show, hide) {
+  const S = JSON.parse(box.dataset.series);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    if (parent) parent.append(n);
+    return n;
+  };
+  const k = v => (v >= 100000 ? `${Math.round(v / 1000)}k` : `${(v / 1000).toFixed(1)}k`);
+  const n = S.t.length, tmax = S.t[n - 1], dEnd = S.dense[n - 1], oEnd = S.ours[n - 1];
+  let svg, lastW = 0;
+  const draw = () => {
+    const W = Math.round(box.clientWidth);
+    if (!W || W === lastW) return;
+    lastW = W;
+    const H = W < 480 ? 210 : 236, L = 40, R = 70, T = 10, B = 24;
+    const X = t => L + (W - L - R) * t / tmax, Y = v => T + (H - T - B) * (1 - v / S.ymax);
+    if (svg) svg.remove();
+    svg = mk('svg', { class: 'cache-svg', width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+    for (const v of [0, 100000, 200000, 300000]) {
+      mk('line', { class: v ? 'g' : 'g base', x1: L, x2: W - R, y1: Y(v), y2: Y(v) }, svg);
+      mk('text', { class: 'yt', x: L - 8, y: Y(v) + 4 }, svg, v ? `${v / 1000}k` : '0');
+    }
+    const ticks = X(tmax) - X(45) < 40 ? [0, 15, 30, 55] : [0, 15, 30, 45, 55];   // narrow: 45 s would touch 55 s
+    for (const t of ticks) mk('text', { class: 'xt', x: X(Math.min(t, tmax)), y: H - 6 }, svg, `${t} s`);
+    const pts = s => S.t.map((t, i) => `${X(t).toFixed(1)},${Y(s[i]).toFixed(1)}`).join(' ');
+    mk('polyline', { class: 'ln dense', points: pts(S.dense) }, svg);
+    mk('polyline', { class: 'ln ours', points: pts(S.ours) }, svg);
+    const xe = X(tmax);
+    for (const [cls, name, v] of [['dense', 'Dense KV', dEnd], ['ours', 'Ours', oEnd]]) {
+      mk('circle', { class: cls, cx: xe, cy: Y(v), r: 4 }, svg);
+      const yl = cls === 'ours' ? Math.min(Y(v) - 4, H - B - 18) : Y(v) + 4;   // ours: name above its value, clear of the axis
+      mk('text', { class: 'en', x: xe + 9, y: yl }, svg, name);
+      mk('text', { class: 'ev', x: xe + 9, y: yl + 15 }, svg, k(v));
+    }
+    const ym = Y(oEnd + (dEnd - oEnd) * 0.4);          // the ratio sits between the two lines at the right edge
+    mk('text', { class: 'ratio', x: xe - 6, y: ym + 4 }, svg, `${Math.round(dEnd / oEnd)}×`);
+    mk('text', { class: 'ratio-s', x: xe - 6, y: ym + 21 }, svg, 'smaller cache');
+    const xh = mk('line', { class: 'xh', y1: T, y2: Y(0), visibility: 'hidden' }, svg);
+    const hd = ['dense', 'ours'].map(c => mk('circle', { class: c, r: 4, visibility: 'hidden' }, svg));
+    const hit = mk('rect', { class: 'hit', x: L, y: T, width: W - L - R, height: Y(0) - T }, svg);
+    const move = e => {
+      const r = svg.getBoundingClientRect();
+      const t = Math.max(0, Math.min(tmax, (e.clientX - r.left - L) / (W - L - R) * tmax));
+      let i = 0;
+      while (i < n - 1 && S.t[i + 1] <= t) i++;
+      if (i < n - 1 && t - S.t[i] > S.t[i + 1] - t) i++;
+      const x = X(S.t[i]);
+      xh.setAttribute('x1', x); xh.setAttribute('x2', x); xh.setAttribute('visibility', 'visible');
+      [S.dense, S.ours].forEach((s, j) => { hd[j].setAttribute('cx', x); hd[j].setAttribute('cy', Y(s[i])); hd[j].setAttribute('visibility', 'visible'); });
+      show(`${S.t[i].toFixed(1)} s · Dense KV ${k(S.dense[i])} · Ours ${k(S.ours[i])} tokens`, r.left + x, r.top + Y(S.dense[i]));
+    };
+    const leave = () => { xh.setAttribute('visibility', 'hidden'); hd.forEach(c => c.setAttribute('visibility', 'hidden')); hide(); };
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerdown', move);
+    hit.addEventListener('pointerleave', leave);
+    box.append(svg);
+  };
+  draw();
+  new ResizeObserver(draw).observe(box);
+}
+
+document.querySelectorAll('.kv-charts').forEach(buildKvCharts);
 document.querySelectorAll('.toc').forEach(buildToc);
 document.querySelectorAll('.ov-tabs').forEach(buildOverviewTabs);
 document.querySelectorAll('.compare').forEach(buildCompare);
