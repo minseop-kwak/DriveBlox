@@ -784,9 +784,15 @@ const GALLERY = {
       'av2-7d3f',
     ] },
     { id: 'driving', name: 'Driving World Generation', items: [
+      // landmark drives (12-02): a code-defined blocks world built by the agent from ONE street photo, driven 7 s
+      { id: 'lm-london-westminster', loc: 'London \u00b7 Westminster' },
+      { id: 'lm-newyork-parkave', loc: 'New York \u00b7 Park Avenue' },
+      { id: 'lm-newyork-timessq', loc: 'New York \u00b7 Times Square' },
+      { id: 'lm-paris-eiffel', loc: 'Paris \u00b7 Eiffel Tower' },
+      { id: 'lm-tokyo-shibuya', loc: 'Tokyo \u00b7 Shibuya' },
       'av2-downtown',
-      // DriveBlox (Ours) results of "Video Generation from a Blocks World" (lyft-matched scenes 1-8), full resolution
-      'lyft-01', 'lyft-02', 'lyft-03', 'lyft-04', 'lyft-05', 'lyft-06', 'lyft-07', 'lyft-08',
+      // DriveBlox (Ours) results of "Video Generation from a Blocks World" (lyft-matched scenes 1-2), full resolution
+      'lyft-01', 'lyft-02',
     ] },
     { id: 'vehicle-motion', name: 'Counterfactual Motions', items: [
       'lyft-a009-overspeed-spin',
@@ -824,7 +830,8 @@ const GALLERY = {
 function buildGallery(root) {
   const cats = GALLERY.cats.filter(c => c.items.length);
   if (!cats.length) { root.remove(); return; }
-  const url = (cat, ex, f) => `${GALLERY.dir}/${cat.id}/${ex}/${f}?v=${GALLERY_V}`;
+  const exId = ex => (typeof ex === 'string' ? ex : ex.id);   // an item: 'id' or { id, loc } (loc = location tag)
+  const url = (cat, ex, f) => `${GALLERY.dir}/${cat.id}/${exId(ex)}/${f}?v=${GALLERY_V}`;
 
   const catRow = el('div', 'g-cats', { role: 'tablist', 'aria-label': 'Result categories' });
   const exRow = el('div', 'g-items', { role: 'tablist', 'aria-label': 'Examples' });
@@ -843,13 +850,15 @@ function buildGallery(root) {
   const tagR = el('span', 'tag right');
   tagL.textContent = 'Blocks-World';
   tagR.textContent = 'Generated';
+  const tagLoc = el('span', 'tag loc');
+  tagLoc.hidden = true;
   const gridTags = el('div', 'g-glabels');
   for (const [cls, txt] of [['tl', 'Clear'], ['tr', 'Rain'], ['bl', 'Snow'], ['br', 'Sunset'], ['in', 'Blocks-World (shared)']]) {
     const t = el('span', `g-gl ${cls}`);
     t.textContent = txt;
     gridTags.append(t);
   }
-  stage.append(bottom, top, el('div', 'handle'), tagL, tagR, gridTags);
+  stage.append(bottom, top, el('div', 'handle'), tagL, tagR, tagLoc, gridTags);
   const cap = el('p', 'hero-cap');
   const CAP_WIPE = 'Drag to compare the blocks-world condition with the generated video.';
   const CAP_GRID = 'One blocks-world canvas, four weather prompts.';
@@ -901,7 +910,7 @@ function buildGallery(root) {
       exRow.replaceChildren();
       exRow.scrollLeft = 0;
       exBtns = cats[c].items.map((ex, k) => {
-        const b = el('button', 'g-item', { type: 'button', role: 'tab', 'aria-label': `${cats[c].name}, example ${k + 1}` });
+        const b = el('button', 'g-item', { type: 'button', role: 'tab', 'aria-label': `${cats[c].name}, example ${k + 1}${ex.loc ? `: ${ex.loc}` : ''}` });
         b.append(el('img', '', { src: url(cats[c], ex, 'thumb.jpg'), alt: '', loading: 'lazy', decoding: 'async' }), el('span', 'g-prog'));
         b.addEventListener('click', () => show(ci, k));
         exRow.append(b);
@@ -919,6 +928,8 @@ function buildGallery(root) {
     const vid = name => url(cat, ex, PHONE ? `${name}.m.mp4` : `${name}.mp4`);
     const grid = !!cat.grid;
     stage.classList.toggle('is-grid', grid);
+    tagLoc.textContent = ex.loc || '';
+    tagLoc.hidden = !ex.loc;
     cap.textContent = cat.cap || (grid ? CAP_GRID : CAP_WIPE);
     let ready = 0;
     /* play() is called right after the src is set, not only on canplay: phones (iOS Safari, Android data saver) often
