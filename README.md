@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/title_dark.png">
-  <img src="assets/title_light.png" width="100%" alt="DriveBlox: Driving Video Generation from Blocks Code World with Instance-Level Memory">
+  <img src="assets/title_light.png" width="100%" alt="DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory">
 </picture>
 
 <p>
@@ -17,7 +17,7 @@ Subrata Kumar Kundu<sup>2</sup><br>
 
 <p>
 <sup>1</sup>University of Michigan &nbsp;&nbsp; <sup>2</sup>Astemo Americas, Inc. &nbsp;&nbsp; <sup>3</sup>KAIST<br>
-<sub><sup>*</sup>Work done while a visiting scholar at the University of Michigan.</sub>
+<sub><sup>*</sup>Work done as a visiting researcher at the University of Michigan.</sub>
 </p>
 
 <p>
@@ -154,7 +154,7 @@ CANVAS=worlds/my_drive/canvas.mp4 MEMORY=instance CKPT=checkpoints/driveblox_mem
 
 ```bibtex
 @article{kwak2026driveblox,
-  title   = {DriveBlox: Driving Video Generation from Blocks Code World with Instance-Level Memory},
+  title   = {DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory},
   author  = {Kwak, Min-Seop and Nam, Hyelin and Luo, Yunhao and Abbaraju, Praveen and
              Kundu, Subrata Kumar and Kim, Seungryong and Park, Jeong Joon},
   journal = {arXiv preprint},
