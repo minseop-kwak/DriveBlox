@@ -22,8 +22,7 @@ Subrata Kumar Kundu<sup>2</sup><br>
 
 <p>
 <a href="https://minseop-kwak.github.io/DriveBlox/"><img src="https://img.shields.io/badge/Project-Web-4c9b2e" alt="Project page"></a>
-<a href="https://arxiv.org/pdf/2612.04169"><img src="https://img.shields.io/badge/Paper-PDF-c4403b" alt="Paper (PDF)"></a>
-<a href="https://arxiv.org/abs/2612.04169"><img src="https://img.shields.io/badge/arXiv-2612.04169-b31b1b?logo=arxiv&logoColor=white" alt="arXiv 2612.04169"></a>
+<a href="https://arxiv.org/abs/2612.04169"><img src="https://img.shields.io/badge/Paper-arXiv-b31b1b?logo=arxiv&logoColor=white" alt="Paper (arXiv)"></a>
 <img src="https://img.shields.io/badge/Hugging%20Face-Coming%20soon-e07b33?logo=huggingface&logoColor=white" alt="Hugging Face checkpoints: coming soon">
 </p>
 
