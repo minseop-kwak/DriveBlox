@@ -22,8 +22,8 @@ Subrata Kumar Kundu<sup>2</sup><br>
 
 <p>
 <a href="https://minseop-kwak.github.io/DriveBlox/"><img src="https://img.shields.io/badge/Project-Web-4c9b2e" alt="Project page"></a>
-<a href="https://drive.google.com/file/d/1ko3YNvj3n4-I-9HVyC_D1ZG0R0BF3oUw/view?usp=sharing"><img src="https://img.shields.io/badge/Paper-PDF-c4403b" alt="Paper (PDF)"></a>
-<img src="https://img.shields.io/badge/arXiv-Coming%20soon-b31b1b?logo=arxiv&logoColor=white" alt="arXiv: coming soon">
+<a href="https://arxiv.org/pdf/2612.04169"><img src="https://img.shields.io/badge/Paper-PDF-c4403b" alt="Paper (PDF)"></a>
+<a href="https://arxiv.org/abs/2612.04169"><img src="https://img.shields.io/badge/arXiv-2612.04169-b31b1b?logo=arxiv&logoColor=white" alt="arXiv 2612.04169"></a>
 <img src="https://img.shields.io/badge/Hugging%20Face-Coming%20soon-e07b33?logo=huggingface&logoColor=white" alt="Hugging Face checkpoints: coming soon">
 </p>
 
@@ -143,7 +143,7 @@ CANVAS=worlds/my_drive/canvas.mp4 MEMORY=instance CKPT=checkpoints/driveblox_mem
 ## Release plan
 
 - [x] Project page
-- [ ] Paper on arXiv
+- [x] Paper on arXiv
 - [ ] Inference code and DriveBlox checkpoint (Hugging Face)
 - [ ] Sample blocks worlds and the demo
 - [ ] SceneClaw: video to blocks code world
@@ -157,7 +157,7 @@ CANVAS=worlds/my_drive/canvas.mp4 MEMORY=instance CKPT=checkpoints/driveblox_mem
   title   = {DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory},
   author  = {Kwak, Min-Seop and Nam, Hyelin and Luo, Yunhao and Abbaraju, Praveen and
              Kundu, Subrata Kumar and Kim, Seungryong and Park, Jeong Joon},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.04169},
   year    = {2026}
 }
 ```
