@@ -644,7 +644,7 @@ footer .wrap { display: flex; justify-content: center; }
 
 /* ---------- authors ---------- */
 
-.hero-venue-line { margin: 0 0 12px; color: var(--ink); font-size: clamp(18px, 1.9vw, 22px); font-weight: 700; letter-spacing: .02em; line-height: 1.2; }
+.hero-venue-line { margin: 0 0 14px; color: var(--ink); font-size: clamp(21px, 2.2vw, 26px); font-weight: 700; letter-spacing: .06em; line-height: 1.2; }
 .authors { margin-top: 24px; }
 .author-list { margin: 0; font-size: 16.5px; line-height: 1.75; color: var(--ink); }
 .author-list a {
