@@ -644,6 +644,8 @@ footer .wrap { display: flex; justify-content: center; }
 
 /* ---------- authors ---------- */
 
+.venue-badge { display: inline-block; margin: 20px 0 0; padding: 7px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .02em; line-height: 1.2; }
+.venue-badge + .authors { margin-top: 18px; }
 .authors { margin-top: 24px; }
 .author-list { margin: 0; font-size: 16.5px; line-height: 1.75; color: var(--ink); }
 .author-list a {
