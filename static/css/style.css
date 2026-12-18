@@ -644,7 +644,7 @@ footer .wrap { display: flex; justify-content: center; }
 
 /* ---------- authors ---------- */
 
-.hero-venue-line { margin: 0 0 12px; color: var(--ink); font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(20px, 2.1vw, 26px); font-weight: 700; line-height: 1.2; }
+.hero-venue-line { margin: 0 0 10px; color: var(--ink); font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: clamp(26px, 2.8vw, 34px); font-weight: 400; line-height: 1.1; letter-spacing: .005em; }
 .authors { margin-top: 24px; }
 .author-list { margin: 0; font-size: 16.5px; line-height: 1.75; color: var(--ink); }
 .author-list a {
